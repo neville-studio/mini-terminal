@@ -1,0 +1,88 @@
+# 第三方组件说明 (Third-Party Components)
+
+Mini-Terminal 的绝大部分代码为本项目自有实现（自有实现部分同样以 Apache-2.0
+发布，见同目录的 `LICENSE`）。本项目使用的第三方组件只有两个：**zlib** 与
+**OpenSSL**。本文件列出它们的来源、版本、许可证，以及在本项目中的使用方式。
+
+---
+
+## 1. zlib 1.3.2
+
+| 项目 | 内容 |
+| --- | --- |
+| 组件 | zlib |
+| 版本 | 1.3.2 |
+| 来源 | https://github.com/madler/zlib |
+| 许可证 | zlib License（BSD 风格，与 Apache-2.0 兼容） |
+| 集成方式 | **源码内置**（vendored），位于仓库 `src/zlib/` |
+| 用途 | SSH 传输层压缩（RFC 4253 §6.2，`none` 与 `zlib` 两种压缩算法）的协商与实现 |
+
+zlib 源码以未修改的形式保留其原有的版权声明与许可证头部（`src/zlib/README`、
+`src/zlib/COPYING`），按其原始 zlib 许可证条款发布。
+
+zlib 的 Windows 构建使用其自带的 `src/zlib/win32/Makefile.msc`，不引入本项目
+自定义的编译规则。
+
+---
+
+## 2. OpenSSL 3.0.22
+
+| 项目 | 内容 |
+| --- | --- |
+| 组件 | OpenSSL（仅使用 `libcrypto`） |
+| 版本 | 3.0.22 |
+| 来源 | https://www.openssl.org/ |
+| 许可证 | Apache License 2.0 |
+| 集成方式 | **外部预编译库**，源码与二进制均不随本仓库分发 |
+| 用途 | 密码学原语后端（`src/crypto_openssl/`） |
+
+具体承担：
+
+- 对称加密：AES、DES、3DES、Camellia、ChaCha20、Poly1305、SM4、Blowfish、CAST128
+- 公钥算法与签名：RSA、DSA、ECDSA、Ed25519、DH、ECDH、XDH
+- 摘要与密钥派生：SHA-1/2/3 系列、HMAC、HKDF
+- 编码与容器：ASN.1、PKCS#1、PKCS#7、PEM 封装
+- 随机数与熵源
+
+本项目**不**包含 OpenSSL 的源码或二进制文件。构建时通过
+`./configure --with-openssl=PATH`（Windows 下为 `configure.bat`）或环境变量
+`OPENSSL_INCLUDE` / `OPENSSL_LIB` 指定预编译的 OpenSSL 路径；不指定时相关代码
+被排除在构建之外。
+
+OpenSSL 以 `/MD`（DLL CRT）方式构建，因此最终产物需要 Microsoft Visual C++
+可再发行组件（VC++ Redistributable）——请从 Microsoft 官方渠道获取，并遵守其
+许可条款。
+
+---
+
+## 3. 说明：其余部分均为本项目自有实现
+
+以下模块均为本项目从零实现，不基于第三方代码派生，也不引入额外的第三方依赖：
+
+- 用户界面框架（`src/ui/`，命名空间 `miniui`）：控件、主题、布局、Win32
+  Direct2D / DirectComposition 渲染后端、Mica / Acrylic 背景——**不依赖**
+  wxWidgets、Qt、Electron、React 等任何第三方 UI 框架（早期版本曾使用
+  wxWidgets，现已完全移除）。
+- ANSI / VT 转义序列解析器（`src/ansi/`，`miniansi`）、终端缓冲区与终端视图。
+- UTF-8 编解码（RFC 3629）、BigInteger / Int128。
+- SSH 协议栈（`src/protocal/ssh/`）、SFTP 子系统、SSH agent。
+- GSS-API（RFC 1508 / 2743）与 Kerberos 5 消息处理（`src/secure/gss/`）。
+- SSL / TLS 中间层验证库（`src/protocal/ssl/`）——本项目自有实现。
+
+Windows 系统库（`d3d11`、`dxgi`、`d2d1`、`dwrite`、`dcomp`、`dwmapi`、
+`user32`、`ws2_32`、`crypt32`、`advapi32` 等）由操作系统提供，不属于本项目
+分发的第三方组件。
+
+仓库 `docs/rfc_official/` 中的 RFC 文本副本为 IETF/ISE 出版物，属参考资料，
+版权归各作者所有，不构成本项目的一部分。
+
+---
+
+## 4. 汇总表
+
+| 组件 | 版本 | 许可证 | 集成方式 |
+| --- | --- | --- | --- |
+| zlib | 1.3.2 | zlib License | 源码内置（`src/zlib/`） |
+| OpenSSL（libcrypto） | 3.0.22 | Apache-2.0 | 外部预编译，未随仓库分发 |
+
+本项目自身的许可协议见同目录的 `LICENSE`（Apache License 2.0）。
