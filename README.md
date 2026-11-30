@@ -6,7 +6,7 @@
 
 ## 一、功能简介
 
-Mini-Terminal 是一款面向 Windows 与 Linux 的终端连接与编辑软件，主要用于通过
+Mini-Terminal 是一款面向 Windows  的终端连接与编辑软件，主要用于通过
 远程服务器登录并操作终端。
 
 - **多协议终端连接**：以 **SSH** 为主要连接协议，支持常见的密钥交换与加密
@@ -29,9 +29,9 @@ Mini-Terminal 是一款面向 Windows 与 Linux 的终端连接与编辑软件�
 | --- | --- |
 | 操作系统 | **Windows 7 及以上** |
 | 处理器架构 | 64 位（x64）|
-| 内存 | 建议 2 GB 以上 |
-| 磁盘空间 | 约 200 MB（含运行时与依赖） |
-| 显示 | 需支持 DirectX 的显示设备（Windows 10 / 11 桌面可使用 Mica、Acrylic 等窗口特效；Windows 7 / 8 使用基础窗口样式） |
+| 内存 | 空闲内存建议 128MB 以上 |
+| 磁盘空间 | 约 20 MB（含运行时与依赖） |
+| 显示 | 需支持 DirectX 的显示设备 |
 
 ---
 
@@ -41,8 +41,8 @@ Mini-Terminal 是一款面向 Windows 与 Linux 的终端连接与编辑软件�
 
 | 组件 | 版本 | 许可证 | 用途 |
 | --- | --- | --- | --- |
-| zlib | 1.3.2 | zlib License | SSH 传输层压缩 |
-| OpenSSL（libcrypto） | 3.0.22 | Apache License 2.0 | 密码学运算 |
+| zlib | 1.4 | zlib License | SSH 传输层压缩 |
+| OpenSSL（libcrypto） | 3.5.9 | Apache License 2.0 | 密码学运算 |
 
 
 ---
@@ -53,7 +53,7 @@ Mini-Terminal 是一款面向 Windows 与 Linux 的终端连接与编辑软件�
 
 | 工具 | 版本 | 使用的模型 |
 | --- | --- | --- |
-| OpenCode | 1.18 | Deepseek V4 Flash Free、Hy3 Free |
+| OpenCode | 2.4.3 | Deepseek V4 Flash 1017、Hy4 Free |
 | Claude Code | 2.1 | MiniMax-M3 |
 
 - 源码由 AI 生成后经人工审阅、修改与验证；协议相关行为以 RFC 原文为准逐条对照。
